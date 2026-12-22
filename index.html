@@ -5,67 +5,230 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nagendra Yadav | Full Stack PHP Developer</title>
   <meta name="description" content="Full stack PHP developer with 6.5 years of experience in Laravel, Yii, CodeIgniter, MySQL and Vue.js.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>:root { --bg:#f4f5fc; --card:#fff; --text:#1b1c3a; --muted:#5b5e80; --line:#dcdef0; --accent:#4b45c6; --on:#fff; --hi:#ffb547; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#131432; --card:#1d1f47; --text:#eeefff; --muted:#adb0d6; --line:#33366b; --accent:#a8a3ff; --on:#131432; }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:4.5rem; }
+body { background:var(--bg); color:var(--text); font:1rem/1.7 'Montserrat', system-ui, sans-serif; }
+a { color:var(--accent); }
+a:focus-visible, button:focus-visible { outline:3px solid var(--hi); outline-offset:2px; }
+
+.bar { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:.8rem max(1.25rem, calc((100% - 66rem) / 2)); background:var(--card); border-bottom:1px solid var(--line); }
+#progress { position:fixed; top:0; left:0; z-index:11; width:100%; height:3px; background:var(--hi); transform-origin:left; transform:scaleX(0); }
+.logo { display:flex; align-items:center; gap:.6rem; font-weight:800; color:var(--text); text-decoration:none; }
+.logo span { display:grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:.6rem; background:var(--accent); color:var(--on); transition:transform .3s; }
+.logo:hover span { transform:rotate(-8deg); }
+nav { display:flex; gap:1.75rem; }
+nav a { position:relative; color:var(--muted); font-weight:600; font-size:.92rem; text-decoration:none; padding:.3rem 0; }
+nav a::after { content:""; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--accent); transform:scaleX(0); transition:transform .25s; }
+nav a:hover, nav a.active { color:var(--text); }
+nav a:hover::after, nav a.active::after { transform:scaleX(1); }
+#toggle { display:none; background:none; border:0; padding:.5rem; cursor:pointer; }
+#toggle i { display:block; width:24px; height:2px; margin:5px 0; background:var(--text); transition:.3s; }
+#toggle[aria-expanded="true"] i:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+#toggle[aria-expanded="true"] i:nth-child(2) { opacity:0; }
+#toggle[aria-expanded="true"] i:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+main { max-width:66rem; margin:0 auto; padding:0 1.25rem; }
+section { padding:4rem 0; }
+.hero { display:grid; grid-template-columns:1.2fr 1fr; gap:3rem; align-items:center; min-height:80vh; }
+h1 { font-size:clamp(2.6rem, 7vw, 4.6rem); line-height:1.08; font-weight:800; letter-spacing:-.03em; }
+.role { font-size:1.35rem; font-weight:600; color:var(--accent); margin:1rem 0; min-height:2.3rem; }
+#typed { border-right:2px solid var(--hi); padding-right:3px; }
+.actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.75rem; }
+.btn { padding:.75rem 1.4rem; border:2px solid var(--accent); border-radius:2rem; background:var(--accent); color:var(--on); font-weight:600; text-decoration:none; overflow-wrap:anywhere; transition:transform .2s; }
+.btn.ghost { background:transparent; color:var(--accent); }
+.btn:hover { transform:translateY(-3px); }
+.code { background:#1d1f47; color:#eeefff; padding:2rem; border-radius:1rem; overflow-x:auto; font-size:.9rem; line-height:1.9; box-shadow:.8rem .8rem 0 var(--accent); }
+.code b { color:#a8a3ff; } .code em { color:#ffb547; font-style:normal; }
+
+h2 { font-size:2rem; font-weight:800; margin-bottom:1.5rem; }
+h3 { font-size:1.08rem; font-weight:600; }
+.lead { font-size:1.25rem; max-width:44rem; }
+dl > div { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+dt { width:8rem; font-weight:600; }
+dd { padding:.35rem .9rem; border:1px solid var(--line); border-radius:2rem; background:var(--card); transition:.2s; }
+dd:hover { border-color:var(--accent); transform:translateY(-2px); }
+.timeline { list-style:none; border-left:2px solid var(--line); }
+.timeline > li { position:relative; padding:0 0 2.2rem 1.75rem; }
+.timeline > li::before { content:""; position:absolute; left:-8px; top:.35rem; width:14px; height:14px; border-radius:50%; background:var(--accent); }
+.timeline ul { padding-left:1.2rem; }
+.meta { color:var(--muted); font-size:.9rem; margin-bottom:.4rem; }
+.projects { display:grid; grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr)); gap:1.25rem; }
+.project { display:block; padding:1.75rem; background:var(--card); border:1px solid var(--line); border-radius:1rem; color:var(--text); text-decoration:none; }
+.project:hover { border-color:var(--accent); box-shadow:.5rem .5rem 0 var(--accent); }
+footer { text-align:center; padding:2rem 1.25rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+
+.js .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s, transform .6s, box-shadow .2s; }
+.js .reveal.show { opacity:1; transform:none; }
+
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; min-height:0; }
+  #toggle { display:block; }
+  .js nav { position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; padding:.5rem 1.25rem 1rem; background:var(--card); border-bottom:1px solid var(--line); display:none; }
+  .js nav.open { display:flex; }
+  nav a { padding:.6rem 0; }
+  html:not(.js) #toggle { display:none; }
+  html:not(.js) .bar { flex-wrap:wrap; }
+  html:not(.js) nav { flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
+}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Your Name</h1>
-    <p class="role">Full stack PHP developer, 6+ years of experience</p>
-    <p>I build web applications from database to browser with PHP, MySQL and Vue.js.</p>
-    <nav aria-label="Sections">
-      <a href="#about"><b>GET</b> /about</a>
-      <a href="#skills"><b>GET</b> /skills</a>
-      <a href="#experience"><b>GET</b> /experience</a>
-      <a href="#projects"><b>GET</b> /projects</a>
-      <a href="#contact"><b>GET</b> /contact</a>
+  <div id="progress"></div>
+  <header class="bar">
+    <a class="logo" href="#home"><span>NY</span>Nagendra Yadav</a>
+    <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav id="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I am a software developer who has worked with Laravel, Yii and CodeIgniter. I enjoy writing clean code, designing databases and building interfaces that are easy to use.</p>
-  </section>
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1>Nagendra Yadav</h1>
+        <p class="role">Full stack <span id="typed">PHP developer</span></p>
+        <p>I build web applications from database to browser with PHP, MySQL and Vue.js.</p>
+        <p class="actions">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </p>
+      </div>
+      <pre class="code" aria-hidden="true"><code><b>$developer</b> = [
+  'name'  => <em>'Nagendra'</em>,
+  'stack' => [<em>'Laravel'</em>, <em>'Yii'</em>,
+              <em>'MySQL'</em>, <em>'Vue.js'</em>],
+  'loves' => <em>'clean code'</em>,
+];</code></pre>
+    </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl>
-      <dt>Backend</dt><dd>PHP, Laravel, Yii, CodeIgniter</dd>
-      <dt>Database</dt><dd>SQL, MySQL</dd>
-      <dt>Frontend</dt><dd>HTML, CSS, JavaScript, Vue.js</dd>
-      <dt>Tools</dt><dd>Git, GitHub</dd>
-    </dl>
-  </section>
+    <section id="about">
+      <h2>About</h2>
+      <p class="lead">I am a software developer who has worked with Laravel, Yii and CodeIgniter. I enjoy writing clean code, designing databases and building interfaces that are easy to use.</p>
+    </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <h3>Software Developer, Codefire Technologies Pvt Ltd</h3>
-    <p class="meta">Month Year to present</p>
-    <ul>
-      <li>Describe an application you built and who uses it.</li>
-      <li>Describe an improvement you made, with a real number if you have one.</li>
-    </ul>
-    <h3>PHP Developer, Previous Company</h3>
-    <p class="meta">Month Year to Month Year</p>
-    <ul>
-      <li>Describe your main responsibility.</li>
-    </ul>
-  </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="reveal">
+        <div><dt>Backend</dt><dd>PHP</dd><dd>Laravel</dd><dd>Yii</dd><dd>CodeIgniter</dd></div>
+        <div><dt>Database</dt><dd>SQL</dd><dd>MySQL</dd></div>
+        <div><dt>Frontend</dt><dd>HTML</dd><dd>CSS</dd><dd>JavaScript</dd><dd>Vue.js</dd></div>
+        <div><dt>Tools</dt><dd>Git</dd><dd>GitHub</dd></div>
+      </dl>
+    </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <h3><a href="https://github.com/YOUR-USERNAME/PROJECT">Project one</a></h3>
-    <p>What it does, your role, and the stack (for example Laravel, Vue.js, MySQL).</p>
-    <h3><a href="https://github.com/YOUR-USERNAME/PROJECT">Project two</a></h3>
-    <p>What it does, your role, and the stack.</p>
-  </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li class="reveal">
+          <h3>Software Developer, Codefire Technologies Pvt Ltd</h3>
+          <p class="meta">June 2023 to present</p>
+          <ul>
+            <li>Describe an application you built and who uses it.</li>
+            <li>Describe an improvement you made, with a real number if you have one.</li>
+          </ul>
+        </li>
+        <li class="reveal">
+          <h3>PHP Developer, Ginger Webs</h3>
+          <p class="meta">May 2022 to May 2023</p>
+          <ul><li>Describe your main responsibility.</li></ul>
+        </li>
+        <li class="reveal">
+          <h3>PHP Developer, Aircam Medea Pvt Ltd</h3>
+          <p class="meta">Aug 2020 to May 2022</p>
+          <ul><li>Describe your main responsibility.</li></ul>
+        </li>
+      </ol>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p><a href="mailto:nagendra.aima@gmail.com">nagendra.aima@gmail.com</a></p>
-    <p><a href="https://github.com/Nagendra-cyber/">GitHub</a></p>
-    <p><a href="https://www.linkedin.com/in/nagendra-yadav/311a43205">LinkedIn</a></p>
-  </section>
-</main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <a class="project reveal" href="https://github.com/YOUR-USERNAME/PROJECT">
+          <h3>Project one</h3>
+          <p>What it does, your role, and the stack (for example Laravel, Vue.js, MySQL).</p>
+        </a>
+        <a class="project reveal" href="https://github.com/YOUR-USERNAME/PROJECT">
+          <h3>Project two</h3>
+          <p>What it does, your role, and the stack.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="actions">
+        <a class="btn" href="mailto:nagendra.aima@gmail.com">nagendra.aima@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/yadav-nagendra/">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/nagendra-yadav/311a43205">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+  <footer>Nagendra Yadav, full stack PHP developer</footer>
+  <script>document.documentElement.classList.add('js');
+
+// Mobile menu
+const toggle = document.getElementById('toggle');
+const menu = document.getElementById('menu');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+};
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.matches('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// Scroll progress bar and active menu link
+const links = [...menu.querySelectorAll('a')];
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('progress').style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  let current = '';
+  document.querySelectorAll('main section').forEach(s => {
+    if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id;
+  });
+  if (max && scrollY >= max - 2) current = 'contact';
+  links.forEach(a => a.classList.toggle('active', a.hash === '#' + current));
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Typing effect
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const el = document.getElementById('typed');
+  const words = ['PHP developer', 'Laravel developer', 'Vue.js developer'];
+  let w = 0, i = words[0].length, deleting = true;
+  (function type() {
+    el.textContent = words[w].slice(0, i);
+    let wait = deleting ? 45 : 90;
+    if (!deleting && i === words[w].length) { deleting = true; wait = 1800; }
+    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; }
+    i += deleting ? (wait === 1800 ? 0 : -1) : 1;
+    setTimeout(type, wait);
+  })();
+}
+</script>
 </body>
 </html>
