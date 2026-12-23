@@ -19,3 +19,4 @@ a { color:var(--accent); }
 .meta, dt { color:var(--muted); }
 ul { padding-left:1.25rem; }
 dl { display:grid; grid-template-columns:7rem 1fr; gap:.5rem 1rem; }
+
